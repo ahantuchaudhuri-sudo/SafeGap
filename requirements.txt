@@ -1,0 +1,6 @@
+ultralytics
+opencv-python
+pygame
+numpy
+lap
+streamlit
