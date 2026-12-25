@@ -1,13 +1,34 @@
 # SafeGap
+
 Social distancing alarm built with Python, YOLOv8 and OpenCV.
 
-**Requirements:** Python 3 and the packages in `requirements.txt`.
+## Features
+- Detects and tracks people in webcam or video input
+- Estimates the distance between people and marks those too close in red
+- Shows a warning and sounds an alarm
+- Logs violations to `violations.csv`
 
-    pip install -r requirements.txt
-    python sda_alarm.py --source pedestrians.mp4 --output my_output.avi
-    streamlit run base_app.py      # webcam
-    streamlit run changed_app.py   # uploaded video
+## Setup (macOS / Linux)
+```
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-`my_output.avi` is created by the first command. Violations are logged to `violations.csv`.
-`coco.names.txt` and `yolov3.cfg.txt` are Darknet reference files; this YOLOv8 code does not read them.
-The test clip is the first 21 seconds of the OpenCV sample video `vtest.avi`.
+## Run
+```
+python sda_alarm.py                                   # webcam
+python sda_alarm.py --source pedestrians.mp4 --output my_output.avi
+streamlit run base_app.py                             # webcam in browser
+streamlit run changed_app.py                          # upload a video
+```
+
+## Limitation
+Distance is estimated from bounding-box height, assuming people are 1.7 m tall
+and fully visible. It is approximate.
+
+## Credits
+- Project idea and file layout inspired by [Justintoptier/Social-Distancing-Alarm](https://github.com/Justintoptier/Social-Distancing-Alarm)
+- `pedestrians.mp4` is the first 21 seconds of the OpenCV sample video `vtest.avi`
+- The sound in the uploaded `my_output.avi` was added after processing
+- `coco.names.txt` and `yolov3.cfg.txt` are Darknet reference files and are not used by the code
